@@ -411,10 +411,12 @@ I.shortId('', 6);      // 6 karakter, öneksiz
 ## 🧪 Testler
 
 ```bash
-node --test tests/
+node --test
 # veya
 npm test
 ```
+
+`node --test` (argümansız) `tests/` klasöründeki tüm `*.test.js` dosyalarını otomatik bulur; Node 20, 22 ve 24'te aynı şekilde çalışır. Tek bir dosyayı çalıştırmak için: `node --test tests/color.test.js`
 
 - **72 test, 129 yardımcı.** `node:test` + `node:assert/strict`; harici test çerçevesi yoktur, testler ağa çıkmaz.
 - Kapsam: tüm modüllerin uç durumları (Türkçe büyük/küçük harf, `NaN` / `-0`, döngüsel referanslar, yaz saati, bozuk girdiler, güvenlik senaryoları, 1–3999 arası tüm Roma rakamları), `.d.ts` ↔ çalışma zamanı dışa aktarım eşitliği, kaynak dosyalarda Node'a özel API bulunmadığı kontrolü ve `package.json` dışa aktarım haritasının dosya varlığı.
@@ -463,7 +465,7 @@ corenya-utils/
 
 ## 🤝 Katkı
 
-Hata bildirimi ve öneriler için [GitHub Issues](https://github.com/rushflex/corenya-utils/issues) bölümünü kullanabilirsin. Katkı göndermeden önce `node --test tests/` komutunun geçtiğinden ve yeni fonksiyonların `.d.ts` tanımlarıyla birlikte eklendiğinden emin ol.
+Hata bildirimi ve öneriler için [GitHub Issues](https://github.com/rushflex/corenya-utils/issues) bölümünü kullanabilirsin. Katkı göndermeden önce `node --test` komutunun geçtiğinden ve yeni fonksiyonların `.d.ts` tanımlarıyla birlikte eklendiğinden emin ol.
 
 ## 📄 Lisans
 
