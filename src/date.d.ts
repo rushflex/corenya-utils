@@ -39,3 +39,7 @@ export function formatDate(value: DateInput, options?: FormatDateOptions): strin
 export function formatTime(value: DateInput, options?: FormatTimeOptions): string;
 export function formatRelative(value: DateInput, base?: DateInput): string;
 export function formatDuration(ms: number, options?: { long?: boolean }): string;
+export function isBefore(first: DateInput, second: DateInput): boolean;
+export function isAfter(first: DateInput, second: DateInput): boolean;
+export function isBetween(value: DateInput, start: DateInput, end: DateInput, options?: { inclusive?: boolean }): boolean;
+export function getISOWeek(value: DateInput): number | null;

@@ -208,3 +208,40 @@ export function move(items, fromIndex, toIndex) {
   copy.splice(target, 0, moved);
   return copy;
 }
+
+/** Baştan en fazla `count` öğe alır: take([1, 2, 3], 2) → [1, 2] */
+export function take(items, count) {
+  const total = Math.max(0, Math.trunc(Number(count)) || 0);
+  return toList(items).slice(0, total);
+}
+
+/** Baştan `count` öğeyi atlar: drop([1, 2, 3], 1) → [2, 3] */
+export function drop(items, count) {
+  const total = Math.max(0, Math.trunc(Number(count)) || 0);
+  return toList(items).slice(total);
+}
+
+/**
+ * Kayan pencere dilimleri üretir: slidingWindow([1, 2, 3, 4], 2) → [[1, 2], [2, 3], [3, 4]]
+ * @param {Iterable<any>} items
+ * @param {number} size Pencere boyutu (1+)
+ * @param {number} [step=1] Adım (1+)
+ */
+export function slidingWindow(items, size, step = 1) {
+  const list = toList(items);
+  const width = Math.trunc(Number(size));
+  const advance = Math.trunc(Number(step));
+  if (!Number.isFinite(width) || width < 1) throw new RangeError('slidingWindow: boyut 1 veya daha büyük bir tam sayı olmalı');
+  if (!Number.isFinite(advance) || advance < 1) throw new RangeError('slidingWindow: adım 1 veya daha büyük bir tam sayı olmalı');
+  const result = [];
+  for (let i = 0; i + width <= list.length; i += advance) result.push(list.slice(i, i + width));
+  return result;
+}
+
+/** Seçiciye göre anahtarlanmış nesne üretir: indexBy([{id:'a'},{id:'b'}], 'id') → { a: {...}, b: {...} } */
+export function indexBy(items, selector) {
+  const pick = toSelector(selector);
+  const result = {};
+  toList(items).forEach((item, index) => defineOwn(result, String(pick(item, index)), item));
+  return result;
+}

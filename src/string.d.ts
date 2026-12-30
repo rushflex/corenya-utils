@@ -59,3 +59,6 @@ export function template(value: unknown, data?: Record<string, unknown> | null):
 export function compareText(a: unknown, b: unknown, options?: CompareTextOptions): number;
 export function lowerTr(value: unknown): string;
 export function upperTr(value: unknown): string;
+export function escapeRegExp(value: unknown): string;
+export function stripHtml(value: unknown): string;
+export function truncateMiddle(value: unknown, maxLength: number, suffix?: string): string;

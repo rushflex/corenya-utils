@@ -13,6 +13,7 @@ export * from './src/date.js';
 export * from './src/validate.js';
 export * from './src/url.js';
 export * from './src/id.js';
+export * from './src/async.js';
 
 export * as string from './src/string.js';
 export * as number from './src/number.js';
@@ -23,3 +24,4 @@ export * as date from './src/date.js';
 export * as validate from './src/validate.js';
 export * as url from './src/url.js';
 export * as id from './src/id.js';
+export * as async from './src/async.js';

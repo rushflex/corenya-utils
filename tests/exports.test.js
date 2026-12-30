@@ -8,7 +8,7 @@ import * as root from '../src/index.js';
 const here = dirname(fileURLToPath(import.meta.url));
 const srcDir = join(here, '..', 'src');
 const rootDir = join(here, '..');
-const modules = ['string', 'number', 'array', 'object', 'color', 'date', 'validate', 'url', 'id'];
+const modules = ['string', 'number', 'array', 'object', 'color', 'date', 'validate', 'url', 'id', 'async'];
 const packageJson = JSON.parse(readFileSync(join(rootDir, 'package.json'), 'utf8'));
 
 test('her modülün dışa aktarımları .d.ts tanımlarıyla birebir eşleşir', async () => {

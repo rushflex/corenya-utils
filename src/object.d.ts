@@ -18,3 +18,7 @@ export function isEqual(a: unknown, b: unknown): boolean;
 export function deepFreeze<T>(value: T): T;
 export function isEmpty(value: unknown): boolean;
 export function isPlainObject(value: unknown): value is Record<string, unknown>;
+export function pickBy<T extends object>(target: T, predicate: (value: T[keyof T], key: keyof T) => boolean): Partial<T>;
+export function omitBy<T extends object>(target: T, predicate: (value: T[keyof T], key: keyof T) => boolean): Partial<T>;
+export function flattenObject(target: unknown, separator?: string): Record<string, unknown>;
+export function unflattenObject(target: unknown, separator?: string): Record<string, unknown>;

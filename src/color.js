@@ -272,3 +272,34 @@ export function readableText(background, options = {}) {
   const light = options.light || '#ffffff';
   return contrastRatio(background, dark) >= contrastRatio(background, light) ? dark : light;
 }
+
+/** CSS `rgba(...)` metni üretir: toRgbaString('#00F0FF', 0.5) → 'rgba(0, 240, 255, 0.5)' */
+export function toRgbaString(input, alpha) {
+  const color = ensureColor(input);
+  const a = alpha === undefined ? color.a : clampAlpha(Number(alpha));
+  const rounded = Math.round((Number.isFinite(a) ? a : 1) * 1000) / 1000;
+  return 'rgba(' + color.r + ', ' + color.g + ', ' + color.b + ', ' + rounded + ')';
+}
+
+/** Rengin RGB kanallarını ters çevirir (alfa korunur): invertColor('#000000') → { r: 255, g: 255, b: 255, a: 1 } */
+export function invertColor(input) {
+  const color = ensureColor(input);
+  return { r: 255 - color.r, g: 255 - color.g, b: 255 - color.b, a: color.a };
+}
+
+/**
+ * Aynı metin için her zaman aynı canlı rengi üretir (etiket, avatar, grafik renkleri için).
+ * colorFromString('Rush Flex') → '#...' (FNV-1a karma tabanlı HSL tonu)
+ */
+export function colorFromString(value) {
+  const text = String(value === null || value === undefined ? '' : value);
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  const hue = hash % 360;
+  const saturation = 68 + (hash % 17);
+  const lightness = 52 + ((hash >>> 8) % 10);
+  return toHex(hslToRgb(hue, saturation, lightness));
+}

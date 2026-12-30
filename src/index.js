@@ -14,6 +14,7 @@ export * from './date.js';
 export * from './validate.js';
 export * from './url.js';
 export * from './id.js';
+export * from './async.js';
 
 export * as string from './string.js';
 export * as number from './number.js';
@@ -24,3 +25,4 @@ export * as date from './date.js';
 export * as validate from './validate.js';
 export * as url from './url.js';
 export * as id from './id.js';
+export * as async from './async.js';

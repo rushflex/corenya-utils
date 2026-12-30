@@ -1,7 +1,7 @@
 {
   "name": "corenya-utils",
-  "version": "1.0.0",
-  "description": "Sıfır bağımlılıklı, Türkçe odaklı ESM JavaScript yardımcı kütüphanesi: metin, sayı, dizi, nesne, renk, tarih, doğrulama, URL ve kimlik araçları.",
+  "version": "1.1.0",
+  "description": "Sıfır bağımlılıklı, Türkçe odaklı ESM JavaScript yardımcı kütüphanesi: metin, sayı, dizi, nesne, renk, tarih, doğrulama, URL, kimlik ve asenkron araçlar.",
   "keywords": [
     "javascript",
     "esm",
@@ -9,6 +9,10 @@
     "utility",
     "turkish",
     "zero-dependency",
+    "async",
+    "promise",
+    "debounce",
+    "retry",
     "corenya",
     "rushflex"
   ],
@@ -66,6 +70,10 @@
     "./id": {
       "types": "./src/id.d.ts",
       "default": "./src/id.js"
+    },
+    "./async": {
+      "types": "./src/async.d.ts",
+      "default": "./src/async.js"
     },
     "./package.json": "./package.json"
   },

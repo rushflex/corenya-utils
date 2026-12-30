@@ -59,3 +59,6 @@ export function contrastRatio(first: ColorInput, second: ColorInput): number;
 export function isLight(input: ColorInput): boolean;
 export function isDark(input: ColorInput): boolean;
 export function readableText(background: ColorInput, options?: ReadableTextOptions): string;
+export function toRgbaString(input: ColorInput, alpha?: number): string;
+export function invertColor(input: ColorInput): RgbaColor;
+export function colorFromString(value: unknown): string;

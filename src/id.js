@@ -59,3 +59,28 @@ export function shortId(prefix = '', length = 10) {
   const head = prefix === null || prefix === undefined ? '' : String(prefix);
   return head ? head + '_' + body : body;
 }
+
+/** 24 karakterlik, zaman sıralı hex kimlik (MongoDB ObjectId benzeri): 4 bayt zaman + 8 bayt rastgele. */
+export function objectId() {
+  const bytes = randomBytes(12);
+  const stamp = Math.floor(Date.now() / 1000) >>> 0;
+  bytes[0] = (stamp >>> 24) & 0xff;
+  bytes[1] = (stamp >>> 16) & 0xff;
+  bytes[2] = (stamp >>> 8) & 0xff;
+  bytes[3] = stamp & 0xff;
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Güvenli önek + URL güvenli rastgele gövdeden oluşan kimlik: prefixedId('gorev', 10) → 'gorev_<10 karakter>'
+ * Önekteki geçersiz karakterler tireye dönüştürülür; boş kalırsa 'id' kullanılır.
+ */
+export function prefixedId(prefix = 'id', size = 12) {
+  const length = Number(size);
+  if (!Number.isInteger(length) || length < 1 || length > 128) throw new RangeError('prefixedId: boyut 1 ile 128 arasında tam sayı olmalı');
+  const head = String(prefix === null || prefix === undefined ? 'id' : prefix)
+    .trim()
+    .replace(/[^A-Za-z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'id';
+  return head + '_' + nanoid(length);
+}

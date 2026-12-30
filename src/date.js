@@ -268,3 +268,44 @@ export function formatDuration(ms, options = {}) {
   }
   return (value < 0 ? '-' : '') + parts.join(' ');
 }
+
+/** İlk tarih ikinciden kesin olarak önce mi? Geçersiz tarihlerde false döner. */
+export function isBefore(first, second) {
+  const a = toDate(first);
+  const b = toDate(second);
+  return Boolean(a && b && a.getTime() < b.getTime());
+}
+
+/** İlk tarih ikinciden kesin olarak sonra mı? Geçersiz tarihlerde false döner. */
+export function isAfter(first, second) {
+  const a = toDate(first);
+  const b = toDate(second);
+  return Boolean(a && b && a.getTime() > b.getTime());
+}
+
+/**
+ * Tarih [başlangıç, bitiş] aralığında mı? Varsayılan olarak uçlar dahildir.
+ * @param {{ inclusive?: boolean }} [options]
+ */
+export function isBetween(value, start, end, options = {}) {
+  const date = toDate(value);
+  const from = toDate(start);
+  const to = toDate(end);
+  if (!date || !from || !to) return false;
+  const time = date.getTime();
+  const low = Math.min(from.getTime(), to.getTime());
+  const high = Math.max(from.getTime(), to.getTime());
+  if (options.inclusive === false) return time > low && time < high;
+  return time >= low && time <= high;
+}
+
+/** ISO 8601 hafta numarası (1-53); geçersiz tarihte null. getISOWeek('2026-01-01') → 1 */
+export function getISOWeek(value) {
+  const date = toDate(value);
+  if (!date) return null;
+  const target = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const dayNumber = target.getUTCDay() || 7;
+  target.setUTCDate(target.getUTCDate() + 4 - dayNumber);
+  const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
+  return Math.ceil(((target.getTime() - yearStart.getTime()) / DAY_MS + 1) / 7);
+}

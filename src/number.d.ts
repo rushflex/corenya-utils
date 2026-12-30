@@ -49,3 +49,7 @@ export function randomInt(min: number, max: number, rng?: () => number): number;
 export function randomFloat(min?: number, max?: number, rng?: () => number): number;
 export function toRoman(value: number): string;
 export function fromRoman(text: string): number;
+export function gcd(a: number, b: number): number;
+export function lcm(a: number, b: number): number;
+export function isPrime(value: number): boolean;
+export function standardDeviation(values: Iterable<number>): number;

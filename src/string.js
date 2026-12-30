@@ -263,3 +263,36 @@ export function lowerTr(value) {
 export function upperTr(value) {
   return toText(value).toLocaleUpperCase('tr');
 }
+
+/** Düzenli ifadelerde özel anlam taşıyan karakterleri kaçırır: escapeRegExp('a.b?') → 'a\\.b\\?' */
+export function escapeRegExp(value) {
+  return toText(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * HTML etiketlerini ve script/style içeriklerini kaldırır, yaygın varlıkları çözer.
+ * stripHtml('<b>Merhaba</b> &amp; hoş geldin') → 'Merhaba & hoş geldin'
+ */
+export function stripHtml(value) {
+  const withoutBlocks = toText(value)
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ');
+  return normalizeWhitespace(unescapeHtml(withoutBlocks.replace(/<[^>]*>/g, ' ')));
+}
+
+/**
+ * Metni ortadan kısaltır; baş ve son korunur. Kısa metinlerde değişiklik yapmaz.
+ * truncateMiddle('rushflex-portfolyo-2026', 14) → 'rushfle…o-2026'
+ */
+export function truncateMiddle(value, maxLength, suffix = '…') {
+  const chars = Array.from(toText(value));
+  const limit = Math.trunc(Number(maxLength));
+  if (!Number.isFinite(limit) || limit <= 0) return '';
+  if (chars.length <= limit) return chars.join('');
+  const tail = Array.from(String(suffix === undefined ? '…' : suffix));
+  if (tail.length >= limit) return tail.slice(0, limit).join('');
+  const remaining = limit - tail.length;
+  const start = Math.ceil(remaining / 2);
+  const end = remaining - start;
+  return chars.slice(0, start).join('') + tail.join('') + (end > 0 ? chars.slice(chars.length - end).join('') : '');
+}

@@ -269,3 +269,51 @@ export function fromRoman(text) {
   }
   return total;
 }
+
+/** İki tam sayının en büyük ortak böleni: gcd(24, 18) → 6 */
+export function gcd(a, b) {
+  let x = Math.abs(Math.trunc(Number(a)));
+  let y = Math.abs(Math.trunc(Number(b)));
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return NaN;
+  while (y) {
+    const temp = y;
+    y = x % y;
+    x = temp;
+  }
+  return x;
+}
+
+/** İki tam sayının en küçük ortak katı: lcm(4, 6) → 12; sıfır girdide 0 döner. */
+export function lcm(a, b) {
+  const x = Math.abs(Math.trunc(Number(a)));
+  const y = Math.abs(Math.trunc(Number(b)));
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return NaN;
+  if (x === 0 || y === 0) return 0;
+  return (x / gcd(x, y)) * y;
+}
+
+/** Asal sayı mı? (2 asaldır; 1, negatifler ve ondalıklar asal değildir.) */
+export function isPrime(value) {
+  const n = Number(value);
+  if (!Number.isInteger(n) || n < 2) return false;
+  if (n < 4) return true;
+  if (n % 2 === 0 || n % 3 === 0) return false;
+  for (let i = 5; i * i <= n; i += 6) {
+    if (n % i === 0 || n % (i + 2) === 0) return false;
+  }
+  return true;
+}
+
+/**
+ * Sayı dizisinin ana kütle standart sapması (popülasyon): standardDeviation([2, 4, 4, 4, 5, 5, 7, 9]) → 2
+ * Boş dizide 0 döner; sonlu olmayan değerler yok sayılır.
+ */
+export function standardDeviation(values) {
+  const list = Array.from(values === null || values === undefined ? [] : values)
+    .map(Number)
+    .filter(Number.isFinite);
+  if (!list.length) return 0;
+  const avg = list.reduce((sum, value) => sum + value, 0) / list.length;
+  const variance = list.reduce((sum, value) => sum + (value - avg) ** 2, 0) / list.length;
+  return Math.sqrt(variance);
+}

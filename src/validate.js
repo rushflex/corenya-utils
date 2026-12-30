@@ -165,3 +165,45 @@ export function isNumeric(value) {
   const text = value.trim();
   return text.length > 0 && NUMERIC_PATTERN.test(text);
 }
+
+/** Türkiye cep telefonu numarası mı? 05xx, 5xx, +905xx ve 00905xx biçimleri kabul edilir. */
+export function isPhoneTR(value) {
+  if (typeof value !== 'string') return false;
+  const compact = value.replace(/[\s().-]/g, '');
+  if (!/^\+?\d+$/.test(compact)) return false;
+  let digits = compact.replace(/^\+/, '');
+  if (digits.startsWith('0090')) digits = digits.slice(4);
+  else if (digits.startsWith('90') && digits.length === 12) digits = digits.slice(2);
+  else if (digits.startsWith('0')) digits = digits.slice(1);
+  return /^5\d{9}$/.test(digits);
+}
+
+/** "YYYY-AA-GG" biçiminde gerçek bir takvim tarihi mi? (29 Şubat artık yıl kontrolü dahil) */
+export function isDateString(value) {
+  if (typeof value !== 'string') return false;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, month - 1, day);
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
+/** Geçerli bir TCP/UDP port numarası mı? (1-65535 arası tam sayı veya sayısal metin) */
+export function isPort(value) {
+  if (typeof value !== 'number' && typeof value !== 'string') return false;
+  if (typeof value === 'string' && !/^\d+$/.test(value.trim())) return false;
+  const port = Number(value);
+  return Number.isInteger(port) && port >= 1 && port <= 65535;
+}
+
+/** Pozitif tam sayı mı? Sayı ve rakamlardan oluşan metin kabul edilir; 0, negatifler ve ondalıklar reddedilir. */
+export function isPositiveInt(value) {
+  if (typeof value === 'number') return Number.isInteger(value) && value > 0;
+  if (typeof value === 'string' && /^\d+$/.test(value.trim())) return Number(value.trim()) > 0;
+  return false;
+}

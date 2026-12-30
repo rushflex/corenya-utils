@@ -29,3 +29,7 @@ export function isCreditCard(value: unknown): boolean;
 export function isJSON(value: unknown): boolean;
 export function isSlug(value: unknown): boolean;
 export function isNumeric(value: unknown): boolean;
+export function isPhoneTR(value: unknown): boolean;
+export function isDateString(value: unknown): boolean;
+export function isPort(value: unknown): boolean;
+export function isPositiveInt(value: unknown): boolean;

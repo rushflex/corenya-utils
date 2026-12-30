@@ -28,3 +28,7 @@ export function difference<T>(first: Iterable<T>, second: Iterable<T>): T[];
 export function union<T>(...arrays: Iterable<T>[]): T[];
 export function zip<T extends unknown[][]>(...arrays: { [K in keyof T]: Iterable<T[K]> }): { [K in keyof T]: T[K] | undefined }[];
 export function move<T>(items: Iterable<T>, fromIndex: number, toIndex: number): T[];
+export function take<T>(items: Iterable<T>, count: number): T[];
+export function drop<T>(items: Iterable<T>, count: number): T[];
+export function slidingWindow<T>(items: Iterable<T>, size: number, step?: number): T[][];
+export function indexBy<T>(items: Iterable<T>, selector: Selector<T, PropertyKey>): Record<string, T>;

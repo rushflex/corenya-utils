@@ -76,3 +76,47 @@ export function appendQuery(url, params) {
   const existing = queryIndex === -1 ? '' : beforeHash.slice(queryIndex + 1).replace(/^&+|&+$/g, '');
   return base + '?' + (existing ? existing + '&' + extra : extra) + hash;
 }
+
+/** URL parçalarını gereksiz eğik çizgileri temizleyerek birleştirir: joinURL('https://site.com/', '/api', 'v1') → 'https://site.com/api/v1' */
+export function joinURL(...parts) {
+  const raw = parts.length === 1 && Array.isArray(parts[0]) ? parts[0] : parts;
+  const list = raw
+    .map((part) => String(part === null || part === undefined ? '' : part).trim())
+    .filter((part) => part !== '');
+  if (!list.length) return '';
+  if (list.length === 1) return list[0];
+  const leadingSlash = list[0].startsWith('/');
+  const base = list[0].replace(/\/+$/, '');
+  const rest = list.slice(1).map((part) => part.replace(/^\/+|\/+$/g, '')).filter(Boolean);
+  if (!rest.length) return base || '/';
+  const suffix = rest.join('/');
+  if (base === '') return (leadingSlash ? '/' : '') + suffix;
+  return base + '/' + suffix;
+}
+
+/** URL'den belirtilen sorgu parametrelerini (anahtar veya anahtar dizisi) kaldırır; #hash korunur. */
+export function removeQueryParam(url, key) {
+  const text = String(url === null || url === undefined ? '' : url);
+  const hashIndex = text.indexOf('#');
+  const hash = hashIndex === -1 ? '' : text.slice(hashIndex);
+  const beforeHash = hashIndex === -1 ? text : text.slice(0, hashIndex);
+  const queryIndex = beforeHash.indexOf('?');
+  if (queryIndex === -1) return text;
+  const base = beforeHash.slice(0, queryIndex);
+  const search = new URLSearchParams(beforeHash.slice(queryIndex + 1));
+  const keys = Array.isArray(key) ? key.map(String) : [String(key)];
+  keys.forEach((name) => search.delete(name));
+  const query = search.toString();
+  return base + (query ? '?' + query : '') + hash;
+}
+
+/** Mutlak (şemalı) bir URL mi? isAbsoluteURL('/yol') → false, isAbsoluteURL('https://site.com') → true */
+export function isAbsoluteURL(value) {
+  if (typeof value !== 'string') return false;
+  try {
+    const parsed = new URL(value.trim());
+    return Boolean(parsed.protocol);
+  } catch {
+    return false;
+  }
+}

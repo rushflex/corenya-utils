@@ -326,3 +326,72 @@ export function isEmpty(value) {
 }
 
 export { isPlainObject };
+
+/** Koşulu sağlayan kendi özelliklerini seçer: pickBy({a: 1, b: 0}, (v) => v > 0) → { a: 1 } */
+export function pickBy(target, predicate) {
+  if (typeof predicate !== 'function') throw new TypeError('pickBy: predicate bir fonksiyon olmalı');
+  const result = {};
+  if (!target || typeof target !== 'object') return result;
+  for (const key of Object.keys(target)) {
+    if (predicate(target[key], key)) defineOwn(result, key, target[key]);
+  }
+  return result;
+}
+
+/** Koşulu sağlayan kendi özelliklerini dışarıda bırakır: omitBy({a: 1, b: 0}, (v) => v === 0) → { a: 1 } */
+export function omitBy(target, predicate) {
+  if (typeof predicate !== 'function') throw new TypeError('omitBy: predicate bir fonksiyon olmalı');
+  const result = {};
+  if (!target || typeof target !== 'object') return result;
+  for (const key of Object.keys(target)) {
+    if (!predicate(target[key], key)) defineOwn(result, key, target[key]);
+  }
+  return result;
+}
+
+/**
+ * İç içe düz nesneleri noktalı anahtarlarla tek seviyeye indirir. Diziler ve diğer değerler yaprak sayılır.
+ * flattenObject({ a: { b: 1 }, c: [1, 2] }) → { 'a.b': 1, c: [1, 2] }
+ * @param {object} target
+ * @param {string} [separator='.']
+ */
+export function flattenObject(target, separator = '.') {
+  const sep = String(separator === undefined ? '.' : separator);
+  const result = {};
+  function walk(value, prefix) {
+    if (!isPlainObject(value) || Object.keys(value).length === 0) {
+      if (prefix) defineOwn(result, prefix, value);
+      return;
+    }
+    for (const key of Object.keys(value)) {
+      const next = prefix ? prefix + sep + key : key;
+      walk(value[key], next);
+    }
+  }
+  if (isPlainObject(target)) walk(target, '');
+  return result;
+}
+
+/**
+ * flattenObject'in tersi: noktalı anahtarları yeniden iç içe nesneye dönüştürür.
+ * unflattenObject({ 'a.b': 1, c: 2 }) → { a: { b: 1 }, c: 2 }
+ * @param {object} target
+ * @param {string} [separator='.']
+ */
+export function unflattenObject(target, separator = '.') {
+  const sep = String(separator === undefined ? '.' : separator);
+  const result = {};
+  if (!target || typeof target !== 'object') return result;
+  for (const key of Object.keys(target)) {
+    const parts = sep ? key.split(sep) : [key];
+    if (parts.some((part) => DANGEROUS_KEYS.has(part))) continue;
+    let cursor = result;
+    for (let i = 0; i < parts.length - 1; i += 1) {
+      const part = parts[i];
+      if (!hasOwn(cursor, part) || !isPlainObject(cursor[part])) defineOwn(cursor, part, {});
+      cursor = cursor[part];
+    }
+    defineOwn(cursor, parts[parts.length - 1], target[key]);
+  }
+  return result;
+}
